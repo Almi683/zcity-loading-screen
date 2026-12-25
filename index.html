@@ -21,13 +21,14 @@
 <script>
 (() => {
  const video = document.getElementById('clip');
+ video.volume=0.6;
  const soundButton = document.getElementById('sound');
  const statusNode = document.getElementById('status');
  const bar = document.getElementById('bar');
  const percent = document.getElementById('percent');
  let total = 0, needed = 0;
  function progress(){const p=total>0?Math.max(0,Math.min(100,Math.round((total-needed)*100/total))):0;bar.style.width=p+'%';percent.textContent=p+'%';}
- window.GameDetails = function(servername, serverurl, mapname, maxplayers, steamid, gamemode, volume){if(servername)document.getElementById('server').textContent=servername;const v=Number(volume);if(Number.isFinite(v))video.volume=Math.max(0,Math.min(1,v));};
+ window.GameDetails = function(servername, serverurl, mapname, maxplayers, steamid, gamemode, volume){if(servername)document.getElementById('server').textContent=servername;const v=Number(volume);if(Number.isFinite(v))video.volume=Math.max(0,Math.min(1,v))*0.6;};
  window.SetStatusChanged = function(status){if(status)statusNode.textContent=status;};
  window.SetFilesTotal = function(value){total=Math.max(0,Number(value)||0);progress();};
  window.SetFilesNeeded = function(value){needed=Math.max(0,Number(value)||0);progress();};
